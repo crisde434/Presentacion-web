@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Instituciones Adventistas a Través del Tiempo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --color1: #1e476d;
+      --color2: #008060;
+      --color3: #f3fbfd;
+      --color4: #068068;
+      --accent: #e4ecf3;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--color3);
+      color: #222;
+      font-family: 'Montserrat', 'Roboto', Arial, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    header, .slide {
+      min-height: 100vh;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      scroll-snap-align: start;
+    }
+    .main-container {
+      scroll-snap-type: y mandatory;
+      overflow-y: scroll;
+    }
+    .slide {
+      width: 100vw;
+      padding: 2em 6vw;
+      transition: background 0.4s;
+      position: relative;
+    }
+    /* PORTADA */
+    .hero {
+      color: #fff;
+      background: linear-gradient(rgba(30,71,109,0.75),rgba(30,71,109,0.85)),
+      url('https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Seventh-day_Adventist_Church_logo.svg/512px-Seventh-day_Adventist_Church_logo.svg.png'),
+      center/90px no-repeat,
+      url('https://adventistreview.org/wp-content/uploads/2022/10/bcnn-1.jpg') center/cover no-repeat;
+      flex-direction: column;
+      align-items: flex-start;
+      min-height: 90vh;
+      position: relative;
+      border-bottom-left-radius: 2em;
+      border-bottom-right-radius: 2em;
+    }
+    .hero h1 {
+      font-size: 2.6em;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-bottom: 0.2em;
+      color: #fff;
+      text-shadow: 1px 2px 14px #234e65a4;
+      max-width: 600px;
+    }
+    .hero h2 {
+      font-size: 1.5em;
+      margin-top: 0.2em;
+      font-weight: 400;
+    }
+    .hero .date {
+      font-size: 1em;
+      opacity: 0.9;
+      margin-top: 2em;
+      font-weight: 600;
+      padding: 0.3em 1.8em;
+      background: rgba(0,128,96,0.14);
+      border-radius: 1em;
+      color: #e0f7ef;
+      display: inline-block;
+    }
+    .overlay {
+      position: absolute;
+      top: 0;left:0;width:100vw;height:100vh;
+      background: linear-gradient(transparent,rgba(24,40,56,0.57));
+      pointer-events: none;
+    }
+    /* NAVEGACIÓN */
+    .nav {
+      position: fixed;
+      z-index: 19;
+      right: 18px;
+      top: 25px;
+      display: flex;
+      gap: 9px;
+      flex-direction: column;
+      background: rgba(245,255,251,0.9);
+      border-radius: 2em;
+      padding: 0.5em 0.7em;
+      box-shadow: 0 4px 20px #2525700a;
+    }
+    .nav-btn {
+      width: 38px;
+      height: 38px;
+      background: var(--color1);
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      margin: 4px 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5em;
+      box-shadow: 0 2px 10px #1e476d15;
+      cursor: pointer;
+      transition: background 0.25s, transform 0.2s;
+      outline: none;
+      border: 2px solid transparent;
+    }
+    .nav-btn.active,.nav-btn:hover { background: var(--color2);transform: scale(1.1);}
+    .slide {
+      opacity: 1;
+      pointer-events: all;
+      transition: opacity 0.8s;
+    }
+    .slide.active {
+      opacity: 1;
+      pointer-events: all;
+      z-index: 2;
+    }
+    /* SECCIÓN: Introducción */
+    .intro-list {
+      display: flex; flex-direction:column; gap:0.7em;
+      margin: 2em 0;
+    }
+    .intro-list strong {
+      color: var(--color2);
+      font-weight: 700;
+    }
+    .intro-cita {
+      padding: 1.1em 1.5em;
+      background: linear-gradient(90deg,var(--color1) 30%,var(--color2) 140%);
+      color:#fff;
+      border-radius: 1em;
+      margin: 1em 0 2em 0;
+      font-style: italic;
+      font-size: 1.12em;
+      max-width: 500px;
+      box-shadow:0 2px 18px #00806034;
+    }
+    .intro-stats {
+      background: var(--accent);
+      padding: 0.7em 1.5em;
+      border-radius: 1em;
+      font-size: 1.08em;
+      font-weight: 600;
+      color: #277d6a;
+      max-width: 410px;
+      margin: 1em 0;
+    }
+
+    /* TIMELINE */
+    .timeline-outer {
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 0.5em;
+      max-width: 1200px;
+    }
+    .timeline {
+      display: flex;
+      flex-direction: row;
+      overflow-x: auto;
+      gap: 40px;
+      padding: 2em 0;
+      scrollbar-width: thin;
+      scroll-behavior: smooth;
+      min-height: 285px;
+    }
+    .timeline::-webkit-scrollbar {height: 6px; background: #c7e4e8;}
+    .timeline::-webkit-scrollbar-thumb {background: #00806085; border-radius: 3px;}
+    .timeline-item {
+      background: #fff;
+      border-left: 6px solid var(--color1);
+      border-radius: 1.3em;
+      min-width: 330px;
+      box-shadow: 0 6px 31px #1e476d10,0 2px 7px #71c8b524;
+      padding: 1.5em 1.3em 1.2em 1.7em;
+      cursor: pointer;
+      transition: box-shadow .21s,border-color 0.3s;
+      flex-shrink: 0;
+      position: relative;
+    }
+    .timeline-item.selected, .timeline-item:hover {
+      border-color: var(--color2);
+      box-shadow: 0 6px 31px #00806027,0 8px 20px #2222222c;
+      z-index: 2;
+    }
+    .timeline-dot {
+      position: absolute;
+      left: -19px; top: 1.1em;
+      width: 15px;height: 15px;
+      border-radius: 50%;
+      background: var(--color2);
+      border: 3px solid #fff;
+      z-index: 5;
+      box-shadow:0 3px 12px #00806056;
+      transition: background 0.3s;
+    }
+    .timeline-item.selected .timeline-dot {
+      background: var(--color1);
+    }
+    .timeline-year {
+      font-size: 1.1em;
+      font-weight: bold;
+      color:var(--color1);
+      letter-spacing: 1px;
+      margin-bottom: .5em;
+      display:inline-block;
+    }
+    .timeline-area {
+      margin-bottom:0.6em;
+      color:var(--color2);
+      font-size: .98em;
+      font-weight:600;
+      display: block;
+    }
+    .timeline-hito {
+      font-size: 1.15em;
+      font-weight: 500;
+      margin-bottom: 0.5em;
+      color: #203948;
+    }
+    .timeline-detail {
+      font-size: 0.97em;
+      color: #465460;
+      display: none;
+    }
+    .timeline-item.selected .timeline-detail {
+      display: block;
+      margin-top: 0.2em;
+      background: #e4f7ed;
+      padding: .5em .8em;
+      border-radius: .9em;
+      color: #14533f;
+      font-size: .95em;
+      box-shadow: 0 2px 10px #00806013;
+    }
+
+    /* SECCIÓN: Salud - Educación - Publicaciones */
+    .grid-2 {
+      display: flex;gap: 36px;
+      flex-wrap: wrap;
+      align-items:center;
+      margin: 2.6em 0;
+    }
+    .img-side {
+      flex:1;
+      min-width:240px;
+      text-align:center;
+    }
+    .img-side img {
+      max-width: 290px;
+      width:100%;
+      border-radius: 1.8em;
+      box-shadow:0 4px 18px #1e476d11, 0 3px 6px #00806015;
+      margin: 0 auto;
+      margin-bottom: 0.7em;
+    }
+    .info-side {
+      flex:2; min-width: 270px;
+      font-size:1.07em;
+      color: #254e4e;
+    }
+    .info-bubble {
+      background: var(--accent);
+      border-left: 5px solid var(--color2);
+      border-radius: 1em;
+      margin: 1em 0 0.4em 0; padding: 1.1em 1.3em;
+    }
+
+    .title-section {
+      font-size: 2em;
+      font-weight: 700;
+      color: var(--color1);
+      margin-bottom: 0.5em;
+    }
+    .subtitle-section {
+      color: var(--color2);
+      font-weight: 500;
+      margin-bottom: 1.2em;
+      font-size:1.13em;
+      letter-spacing: 1px;
+    }
+    /* Galería/Carrusel */
+    .carousel {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin: 2em 0;
+     }
+    .carousel-img {
+      width: 175px;
+      height: 110px;
+      object-fit: cover;
+      border-radius: 1.1em;
+      box-shadow:0 2px 14px #0080601c;
+      opacity:0.89;
+      transition:box-shadow .2s, opacity .2s;
+      cursor:pointer;
+      border: 2px solid transparent;
+    }
+    .carousel-img.active, .carousel-img:hover {
+      box-shadow:0 6px 28px #00806027;
+      opacity: 1;
+      border:2px solid var(--color2);
+      z-index:2;
+    }
+    /* Conclusión y links finales */
+    .final-links a {
+      color: var(--color1);
+      background: #e4f7ed;
+      padding: 0.5em 1em;
+      margin: 0 0.5em;
+      border-radius: 0.6em;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.23s,color 0.23s;
+    }
+    .final-links a:hover {
+      background: var(--color2);
+      color: #fff;
+    }
+    .inspired-phrase {
+      margin: 2.3em 0 0.7em 0;
+      font-size: 1.23em;
+      font-weight: 500;
+      color: var(--color2);
+      letter-spacing: 1px;
+      font-style: italic;
+    }
+    /* Responsive design */
+    @media (max-width: 900px){
+      .timeline {min-width:700px;}
+      .grid-2 {flex-direction: column;}
+      .timeline-item {min-width:260px; padding: 1.2em;}
+    }
+    @media (max-width:600px){
+      .slide,.hero{padding:1em 5vw;}
+      .timeline {min-width:490px;}
+      .timeline-item {min-width:170px;font-size:.88em;}
+      .title-section {font-size:1.5em;}
+      .carousel-img{width:135px;height:86px;}
+    }
+    /* Animaciones de entrada */
+    .slide.active {
+      animation: fadein .8s;
+    }
+    @keyframes fadein {
+      0% {opacity: 0; transform: translateY(40px);}
+      100% {opacity: 1; transform:translateY(0);}
+    }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+</head>
+
+<body>
+<div class="main-container" style="height:auto;overflow-y:auto;">
+
+  <!-- NAVIGATION -->
+  <div class="nav" id="nav">
+    <button class="nav-btn active" title="Portada"><span>&#8962;</span></button>
+    <button class="nav-btn" title="Introducción"><span>&#8505;</span></button>
+    <button class="nav-btn" title="Línea de Tiempo"><span>&#9202;</span></button>
+    <button class="nav-btn" title="Salud"><span>&#x2695;</span></button>
+    <button class="nav-btn" title="Educación"><span>&#127891;</span></button>
+    <button class="nav-btn" title="Publicaciones"><span>&#128214;</span></button>
+    <button class="nav-btn" title="Crecimiento"><span>&#128200;</span></button>
+    <button class="nav-btn" title="Conclusión"><span>&#9889;</span></button>
+  </div>
+
+  <!-- 1. PORTADA -->
+  <header class="slide hero active">
+    <div>
+      <span style="display: flex;align-items:center;gap:1em;">
+        <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=45&h=45&fit=crop" alt="Logo Adventista" style="width:45px;">
+        <span style="font-size:1.28em;font-family:monospace;color:#e0ffe8;background:rgba(0,144,128,0.12);border-radius:0.7em;padding:0.2em 1.1em;">2026</span>
+      </span>
+      <h1>Instituciones Adventistas a Través del Tiempo</h1>
+      <h2>Salud, Educación y Publicaciones:<br>Un legado de servicio desde 1863 hasta 2026</h2>
+      <span class="date">Hoy: 24 de febrero de 2026</span>
+      <img src="https://images.unsplash.com/photo-1587854692152-cbe660dbde0f?w=400&h=300&fit=crop" alt="Battle Creek Sanitarium" style="max-width:350px;margin-top:3em;border-radius:1.4em;box-shadow:0 4px 22px #2f6c88b0;">
+    </div>
+    <div class="overlay"></div>
+  </header>
+
+  <!-- 2. INTRODUCCIÓN -->
+  <section class="slide">
+    <h2 class="title-section">Introducción</h2>
+    <div class="intro-list">
+      <div><strong>Organización:</strong> La Iglesia Adventista del Séptimo Día se organizó oficialmente en 1863 en Battle Creek, Michigan.</div>
+      <div><strong>Pilares:</strong> Publicaciones (difundir el mensaje bíblico), Salud (cuidar el cuerpo como templo), Educación (formar integralmente para el servicio).</div>
+    </div>
+    <div class="intro-cita">
+      "En su providencia, el Señor ha suscitado esta denominación para proclamar el evangelio eterno y restaurar en la humanidad la imagen de Dios."<br>
+      <span style="font-size:0.9em">(Paráfrasis/Misión oficial, EGW)</span>
+    </div>
+    <div class="intro-stats">
+      Hoy: más de <strong>21 millones</strong> de miembros,<br>
+      instituciones establecidas en <strong>más de 200 países</strong>.
+    </div>
+    <div style="font-size:.96em; opacity:0.66;margin-top:1em;">
+      Fuente: <a target="_blank" href="https://adventist.org">adventist.org</a> (2024-2026)
+    </div>
+  </section>
+
+  <!-- 3. TIMELINE INTERACTIVA -->
+  <section class="slide">
+    <h2 class="title-section">Línea de Tiempo: Hitos Institucionales</h2>
+    <div class="timeline-outer">
+      <div class="timeline" id="timeline">
+        <!-- Items generados por JS abajo -->
+      </div>
+    </div>
+    <div class="subtitle-section" style="margin:0.7em 0 0.1em 0;">
+      Haz clic o pasa el cursor por un evento para ver detalles
+    </div>
+  </section>
+
+  <!-- 4. INSTITUCIONES DE SALUD -->
+  <section class="slide">
+    <div class="title-section">Instituciones de Salud</div>
+    <div class="grid-2">
+      <div class="img-side">
+        <img src="https://images.unsplash.com/photo-1631217b9201-d59cf67ee2bb?w=400&h=300&fit=crop"
+              alt="Hospital Loma Linda University Health"
+              title="Loma Linda University Health">
+        <br>
+        <img src="https://images.unsplash.com/photo-1587854692152-cbe660dbde0f?w=300&h=250&fit=crop"
+          alt="Adventist Hospital" style="width:190px;" title="Adventist Health System">
+      </div>
+      <div class="info-side">
+        <div>Desde el histórico <strong>Battle Creek Sanitarium (1866)</strong> hasta una red global moderna:</div>
+        <ul>
+          <li><strong>~200 hospitales</strong> y <strong>650-1,600 clínicas/dispensarios</strong> (2024-2026)</li>
+          <li><strong>6-10 escuelas de medicina</strong> (EE.UU., México, Brasil, África)</li>
+        </ul>
+        <div class="info-bubble">
+          Enfoque: Medicina preventiva, longevidad, vida saludable (zonas azules de Loma Linda), respuesta eficaz ante pandemias.
+        </div>
+        <div style="margin-top:1.5em;">
+          <div id="saludChart" style="width:320px;height:180px;"></div>
+        </div>
+      </div>
+    </div>
+    <div style="font-size:.93em;opacity:.65;">
+      Fuente: <a target="_blank" href="https://healthministries.com">healthministries.com</a>
+    </div>
+  </section>
+
+  <!-- 5. INSTITUCIONES DE EDUCACIÓN -->
+  <section class="slide">
+    <div class="title-section">Instituciones de Educación</div>
+    <div class="grid-2">
+      <div class="info-side">
+        <div>De la primera escuela (<strong>1872</strong>) a la red educativa protestante privada más grande:</div>
+        <ul>
+          <li><strong>10,457 escuelas</strong> (2024-2026)</li>
+          <li><strong>123,590 maestros</strong> • <strong>2,425,287 estudiantes</strong> (primaria, secundaria y terciaria)</li>
+        </ul>
+        <div class="info-bubble">
+          Ejemplos clave: Andrews University (EE.UU.), Loma Linda, Universidad de Montemorelos (México), nuevas escuelas de medicina en Brasil (2025).
+        </div>
+      </div>
+      <div class="img-side">
+        <img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=400&h=300&fit=crop" alt="Estudiantes adventistas globales" title="Estudiantes adventistas globales">
+        <br>
+        <img src="https://images.unsplash.com/photo-1574482620811-1aa16ffe3c82?w=350&h=300&fit=crop" alt="Andrews University" style="width:210px;" title="Andrews University">
+      </div>
+    </div>
+    <br>
+    <div id="educacionChart" style="width:320px;height:190px;margin:0 auto;"></div>
+    <div style="font-size:.93em;opacity:.62;margin-top:0.7em;">
+      Fuente: <a target="_blank" href="https://adventisteducation.org/statistics.html">adventisteducation.org</a>
+    </div>
+  </section>
+
+  <!-- 6. IMPRENTAS Y PUBLICACIONES -->
+  <section class="slide">
+    <div class="title-section">Imprentas y Publicaciones</div>
+    <div class="grid-2">
+      <div class="img-side">
+        <img src="https://images.unsplash.com/photo-1507842217343-583f20270319?w=400&h=300&fit=crop"
+          alt="James White Present Truth 1849" title="Imprenta manual 1849">
+        <br>
+        <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=300&h=250&fit=crop"
+          alt="Pacific Press actual" style="width:190px;" title="Pacific Press GC">
+      </div>
+      <div class="info-side">
+        <div>De la imprenta manual de <strong>James White</strong> (1849) al ecosistema digital:</div>
+        <ul>
+          <li><strong>50-60 casas editoras</strong> mundiales (ACES, Safeliz, Pacific Press, etc)</li>
+          <li>Revistas, folletos, libros electrónicos, plataformas y Hope Channel</li>
+        </ul>
+        <div class="info-bubble">
+          Rol crucial: Evangelismo global por literatura.<br>
+          <span style="color:#008060;font-weight:500;">Actualidad:</span> Más de mil millones de publicaciones distribuidas cada año.
+        </div>
+      </div>
+    </div>
+    <div class="carousel">
+      <img class="carousel-img active" src="https://images.unsplash.com/photo-1541961017774-22349e4a1262?w=175&h=110&fit=crop" alt="Revista Adventist Review" title="Adventist Review">
+      <img class="carousel-img" src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=175&h=110&fit=crop" alt="Libros y revistas adventistas" title="Libros y revistas">
+      <img class="carousel-img" src="https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?w=175&h=110&fit=crop" alt="Imprenta moderna" title="Imprenta actual">
+    </div>
+    <div style="font-size:.93em;opacity:.62;">
+      Fuente: <a target="_blank" href="https://adventistyearbook.org">adventistyearbook.org</a>
+    </div>
+  </section>
+
+  <!-- 7. ACTUALIZACIONES Y CRECIMIENTO -->
+  <section class="slide">
+    <div class="title-section">Crecimiento Reciente y Actualizaciones</div>
+    <div class="subtitle-section">2020s-2026</div>
+    <div class="grid-2">
+      <div class="info-side">
+        <ul>
+          <li>Apertura: Escuela de Medicina Adventista en Brasil (2025), Dodoma Adventist Polytechnic (Tanzania 2024)</li>
+          <li>Programas innovadores: Coaching de salud, recuperación de adicciones, respuesta post-COVID</li>
+          <li>Plan estratégico global 2025-2030: consolidar misión e innovación</li>
+          <li>Más de <strong>21 millones de miembros</strong>, <strong>10,500+ escuelas</strong> y <strong>~200 hospitales</strong></li>
+        </ul>
+      </div>
+      <div class="img-side">
+        <div id="growthChart" style="width:270px;height:185px;"></div>
+      </div>
+    </div>
+    <div style="font-size:.93em;opacity:.62;">
+      Fuente: <a target="_blank" href="https://adventist.org/statistics/" >adventist.org</a>
+    </div>
+  </section>
+
+  <!-- 8. CONCLUSIÓN -->
+  <section class="slide">
+    <div class="title-section">Conclusión</div>
+    <div class="info-bubble">
+      Las instituciones adventistas reflejan una misión holística: proclamar el evangelio eterno, restaurar la imagen divina y servir integralmente a la humanidad.
+    </div>
+    <div class="final-links" style="margin:2.5em 0;">
+      <a href="https://adventist.org" target="_blank" rel="noopener">adventist.org</a>
+      <a href="https://adventisteducation.org" target="_blank" rel="noopener">adventisteducation.org</a>
+      <a href="https://healthministries.com" target="_blank" rel="noopener">healthministries.com</a>
+    </div>
+    <div class="inspired-phrase">
+      "Preparando al mundo para la venida de Cristo mediante el servicio holístico."
+    </div>
+    <div style="opacity:.73;font-size:.92em;margin-top:2em;">
+      Presentación generada con fuentes oficiales | Marzo 2024–Febrero 2026
+    </div>
+  </section>
+
+</div>
+
+<script>
+/* NAVEGACIÓN & SLIDES */
+const slides = document.querySelectorAll('.slide');
+const navBtns = document.querySelectorAll('.nav-btn');
+
+function showSlide(idx){
+  slides[idx].scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+navBtns.forEach((btn,idx)=>{
+  btn.addEventListener('click',()=>showSlide(idx));
+});
+
+// Actualizar botones activos al hacer scroll
+window.addEventListener('scroll',()=>{
+  let currentSlide = 0;
+  slides.forEach((slide,idx)=>{
+    const rect = slide.getBoundingClientRect();
+    if(rect.top <= window.innerHeight / 2){
+      currentSlide = idx;
+    }
+  });
+  navBtns.forEach((btn,idx)=>btn.classList.toggle('active',idx===currentSlide));
+});
+
+/* TIMELINE DATOS & Interactividad */
+const timelineData = [
+  {
+    year: "1849",
+    area: "Publicaciones",
+    hito: "Primera publicación adventista: Present Truth<br>Imprenta manual James White (Rocky Hill, Connecticut)",
+    detail: "James White imprime Present Truth, inicio de la obra editorial. Se difunde el mensaje a miles."
+  },
+  {
+    year: "1863-1874",
+    area: "Salud & Educación",
+    hito: "Organización oficial (1863). Western Health Reform Institute (1866) y primera escuela formal (1872). Battle Creek College (1874)",
+    detail: "Battle Creek Sanitarium será el mayor referente adventista en salud. Primer colegio inaugura la red educativa."
+  },
+  {
+    year: "1880s",
+    area: "Salud",
+    hito: "Reforma pro salud, dieta vegetariana, expansión de imprentas y primeras escuelas internacionales.",
+    detail: "Se introducen principios nutricionales, hidroterapia y educación en Europa y Sudamérica."
+  },
+  {
+    year: "1905-1909",
+    area: "Salud & Educación",
+    hito: "Loma Linda Sanitarium (1905), College of Medical Evangelists (1909), 13 editoriales, rompimiento Kellogg.",
+    detail: "Nace la actual Loma Linda University. Expansión editorial crea red global de casas publicadoras."
+  },
+  {
+    year: "1910-1940s",
+    area: "Global",
+    hito: "Misión global: sanitariums, universidades, colegios en África, Asia, América Latina.",
+    detail: "Avanzan proyectos médicos/educativos en 100+ países. Traducen la literatura, capacitan nativos."
+  },
+  {
+    year: "1960-2000s",
+    area: "Educación & Comunicación",
+    hito: "Andrews University (1960), estudios de salud adventista, Hope Channel (2003), digitalización publicaciones.",
+    detail: "Se consolida liderazgo en educación superior, hospitales, y evangelismo mediático internacional."
+  },
+  {
+    year: "2020-2026",
+    area: "Innovación",
+    hito: "Nuevas escuelas de medicina (Brasil 2025), politécnicos, Hope Channel global, >50 editoriales digitales.",
+    detail: "Respuesta COVID, salud comunitaria, expansión educativa. Innovación en plataformas y literatura digital."
+  }
+];
+
+function renderTimeline(){
+  const t = document.getElementById('timeline');
+  t.innerHTML = '';
+  timelineData.forEach((item,idx)=>{
+    let div=document.createElement('div');
+    div.className='timeline-item'+(idx===0?' selected':'');
+    div.innerHTML=`
+      <span class="timeline-dot"></span>
+      <div class="timeline-year">${item.year}</div>
+      <span class="timeline-area">${item.area}</span>
+      <div class="timeline-hito">${item.hito}</div>
+      <div class="timeline-detail">${item.detail}</div>
+    `;
+    div.addEventListener('mouseenter',()=>selectTimeline(idx));
+    div.addEventListener('click',()=>selectTimeline(idx));
+    t.appendChild(div);
+  });
+}
+
+function selectTimeline(idx){
+  document.querySelectorAll('.timeline-item').forEach((el,i)=>{
+    el.classList.toggle('selected',i===idx);
+    if(i==idx) el.scrollIntoView({behavior:'smooth',inline:'center'});
+  });
+}
+
+renderTimeline();
+
+/* Carrusel de imágenes en Publicaciones*/
+const carImages=document.querySelectorAll('.carousel-img');
+carImages.forEach((img,idx)=>{
+  img.addEventListener('click',()=>{
+    carImages.forEach((i,j)=>i.classList.toggle('active',idx===j));
+  });
+  img.addEventListener('mouseenter',()=>img.classList.add('active'));
+  img.addEventListener('mouseleave',()=>img.classList.remove('active'));
+});
+
+/* ECHARTS */
+function renderEcharts(){
+  // Salud estudios (Blue Zones Loma Linda)
+  let salud = echarts.init(document.getElementById('saludChart'));
+  salud.setOption({
+    tooltip:{trigger:'axis'},
+    title:{text:'Esperanza de vida (años)',left:'center',top:2,textStyle:{fontSize:13,fontWeight:'bold',color:'#145333'}},
+    xAxis:{
+      type:'category',
+      data:['EE.UU. Prom','Loma Linda','Japón'],
+      axisLine:{lineStyle:{color:'#0a9a80'}},axisTick:{show:false}
+    },
+    yAxis:{type:'value',min:70,max:88,splitLine:{show:false}},
+    series:[{
+      data:[79,87,85],
+      type:'bar',
+      itemStyle:{
+        color: params=>{
+          if(params.dataIndex===1) return '#13677e';
+          if(params.dataIndex===2) return '#42c99f';
+          return '#c6e7e1';
+        },
+        borderRadius:[5,5,0,0]
+      },
+      label:{show:true,position:'top',formatter: '{c}'}
+    }]
+  });
+
+  // Educación - Estudiantes por nivel
+  let edu = echarts.init(document.getElementById('educacionChart'));
+  edu.setOption({
+    tooltip:{trigger:'item'},
+    legend:{top:'5%',left:'center'},
+    series:[
+      {
+        name:'Nivel',
+        type:'pie',
+        center:['50%','57%'],
+        radius:['38%','60%'],
+        avoidLabelOverlap:false,
+        label:{
+          show:true,position:'outside',
+          formatter:'{b}: {d}%'
+        },
+        data:[
+          {value: 1515492, name:'Primaria'},
+          {value: 699153, name:'Secundaria'},
+          {value: 163642, name:'Superior'}
+        ],
+        itemStyle:{
+          color: params=>{
+            if(params.dataIndex==0) return '#7de7b3';
+            if(params.dataIndex==1) return '#19bf93';
+            return '#174c91';
+          }
+        }
+      }
+    ]
+  });
+
+  // CRECIMIENTO - Miembros/Escuelas/Hospitales
+  let growth=echarts.init(document.getElementById('growthChart'));
+  growth.setOption({
+    tooltip:{"trigger":"axis"},
+    legend:{
+      top:8, left:'center',
+      data:['Miembros (M)','Escuelas','Hospitales'],
+      itemStyle:{borderWidth:0.5}
+    },
+    xAxis:{type:'category',data:['1863','1900','1945','1980','2000','2010','2020','2026'],
+      axisLabel:{fontSize:10}
+    },
+    yAxis:{type:'value',min:0,max:23000,splitLine:{show:false}},
+    series:[
+      {type:'line',name:'Miembros (M)',data:[3500,72000,750000,3480000,10400000,16800000,21700000,22200000],
+        smooth:true,symbolSize:8,lineStyle:{width:3,color:'#1e476d'}
+      },
+      {type:'bar',name:'Escuelas',data:[1,55,210,3421,5687,7250,10400,10500],barWidth:10,
+        itemStyle:{color:'#008060',borderRadius:4}
+      },
+      {type:'bar',name:'Hospitales',data:[0,2,29,82,168,175,195,200],
+        barWidth:8,itemStyle:{color:'#31abc8',borderRadius:3}
+      }
+    ]
+  });
+}
+
+setTimeout(renderEcharts,400);
+</script>
+</body>
+</html>
